@@ -12,7 +12,7 @@ Quinn the quokka guides players through three games:
 | **Word Detective** | Picks what a word means, or the right homophone | Vocabulary, homophones, apostrophes, tense (WA2ELALA4, WA2ELAP3, WA3ELALA3/5/6, WA3ELAP3) |
 | **Sentence Builder** | Orders colour-coded word tiles into a sentence | Compound sentences, noun groups, list commas, subject–verb agreement (WA2ELALA1/2/5, WA3ELALA1/3/6) |
 
-Players set up a profile with their name, an icon that matches their interests (soccer, footy, dinosaurs, art, space and more) and the year they start at (Year 1 to 5). Points, streak bonuses, levels and badges reward play. Three strong rounds (5+ out of 6) in a game move that game up a year, and every round above the starting year keeps one review question from the year below.
+Players set up a profile with their name, an icon that matches their interests (soccer, footy, dinosaurs, art, space and more) and the year they start at (Year 1 to 5). Points, streak bonuses, levels and badges reward play. Three strong rounds (5+ out of 6) in a game move that game up a year, and from Year 2 up every round includes one review question from the year below.
 
 | Year | Spell It | Word Detective | Sentence Builder |
 |---|---|---|---|

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful, encouraging, classroom-friendly, big and tappable.
+   IDEA: a beach-day adventure on the WA coast with Quinn the quokka as guide.
+   PICTURE: the game board itself, with Quinn cheering beside each question.
+   COLOUR and TYPE: warm sand ground, deep ocean ink, coral accent; Baloo 2 titles, Nunito body.
+   LAYOUT: top bar with points and level, then one big card at a time; stacks on phones. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbefd5,#0c2a3a);--card:light-dark(#fffaf0,#123a4f);--ink:light-dark(#0d3b52,#f4ead6);
+ --soft:light-dark(#5b7685,#a9c1cc);--line:light-dark(#ead7b0,#245168);--sea:light-dark(#0b6e99,#4fc0e8);
+ --coral:#ff6b4a;--ok:light-dark(#1f8a5b,#5fd39b);--bad:light-dark(#c2402a,#ff8a70);--sun:#ffc23d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:14px;border:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px max(4vw,14px);background:#0b6e99;color:#fff}
+.top h1{font-size:30px;margin-right:auto;cursor:pointer}
+.pill{background:rgba(255,255,255,.18);padding:6px 14px;border-radius:99px;font-weight:800;white-space:nowrap}
+.top select{background:#fff;color:#0d3b52;border-radius:10px;padding:6px 8px;min-height:40px;border:0}
+.lvl{display:flex;align-items:center;gap:8px;font-weight:800}
+.lvlbar{width:90px;height:10px;background:rgba(255,255,255,.3);border-radius:9px;overflow:hidden}
+.lvlbar i{display:block;height:100%;background:var(--sun)}
+main{max-width:980px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 60px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center;margin-bottom:24px}
+.hero h2{font-size:clamp(32px,5vw,48px)}
+.hero p{color:var(--soft);margin:.4em 0 0;max-width:46ch}
+.quinn{width:100%;max-width:220px;justify-self:center}
+.bubble{position:relative;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:800;margin-bottom:8px;text-align:center}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mode{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .15s}
+.mode:hover{transform:translateY(-3px)}
+.mode svg{width:64px;height:64px}
+.mode h3{font-size:26px}
+.mode p{margin:0;color:var(--soft);font-size:15px}
+.mode .stat{font-weight:800;font-size:14px;color:var(--sea)}
+.links{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{background:var(--coral);color:#fff;font-weight:800;padding:10px 22px;font-size:18px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,32px)}
+.gamehead{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.gamehead h2{font-size:30px;margin-right:auto}
+.dots{display:flex;gap:6px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}.dots i.bad{background:var(--bad)}.dots i.now{outline:3px solid var(--sea)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:start}
+.q{font-size:clamp(20px,3vw,26px);font-weight:700;margin:0 0 14px}
+.q b{color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent);padding:0 6px;border-radius:6px}
+.hint{color:var(--soft);margin:0 0 14px}
+.blank{display:inline-block;min-width:4ch;border-bottom:3px solid var(--sea)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spellin{flex:1 1 220px;font-size:24px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);min-height:52px;letter-spacing:.06em}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{background:var(--bg);border:2px solid var(--line);padding:12px 16px;text-align:left;font-weight:700;font-size:18px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--bg))}
+.tray{min-height:68px;border:3px dashed var(--line);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+.tray.empty::before{content:"Tap words below to build your sentence";color:var(--soft)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tile{background:var(--sun);color:#3a2a00;font-weight:800;font-size:20px;padding:6px 14px;box-shadow:0 3px 0 #c98f00}
+.tile.p{min-width:44px}
+.tile.used{display:none}
+.hintbox{background:color-mix(in srgb,var(--sun) 22%,transparent);border-radius:14px;padding:10px 14px;color:var(--ink)}
+.fb{margin-top:16px;padding:12px 16px;border-radius:14px;font-weight:700;display:none}
+.fb.ok{display:block;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.fb.bad{display:block;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.fb span{display:block;color:var(--ink);font-weight:400;margin-top:4px}
+.nextbtn{display:block;width:100%;margin-top:14px;font-size:22px;padding:14px;box-shadow:0 4px 0 #c94a2f}
+.nextbtn[hidden]{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin:-4px 0 16px;align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.legend b{color:var(--ink)}
+.cswitch{margin-left:auto;display:flex;gap:6px;align-items:center;font-weight:700;color:var(--ink);min-height:44px;cursor:pointer}
+.cswitch input{width:20px;height:20px}
+.why{margin-top:12px;background:var(--bg);border-radius:14px;padding:12px 16px}
+.why .wsent{font-size:22px;font-weight:800;margin:0 0 6px}
+.why ul{margin:0;padding-left:20px}
+.pop{font-family:"Baloo 2";font-size:28px;color:var(--coral);text-align:center;min-height:36px}
+.stars{display:flex;justify-content:center;gap:10px;margin:10px 0}
+.stars svg{width:64px;height:64px}
+.center{text-align:center}
+.grid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}
+.statbox{background:var(--bg);border-radius:16px;padding:14px}
+.statbox h3{font-size:22px}
+.meter{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--sea)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0}
+.badge{border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center;opacity:.4}
+.badge.got{opacity:1;border-color:var(--sun);background:color-mix(in srgb,var(--sun) 16%,transparent)}
+.badge svg{width:44px;height:44px}
+.badge b{display:block}.badge small{color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n{text-align:right}
+.note{font-size:14px;color:var(--soft);margin-top:20px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal .card{max-width:420px;width:100%}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-14px)}}
+.cheer{animation:bounce .5s ease 2}
+@media (prefers-reduced-motion:reduce){.cheer{animation:none}.mode{transition:none}}
+@media(max-width:760px){.modes,.grid2{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr) 120px}.play{grid-template-columns:minmax(0,1fr)}.play .side .quinnwrap{display:none}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero .quinnwrap{max-width:160px;margin:0 auto;order:-1}.opts{grid-template-columns:minmax(0,1fr)}.top h1{font-size:24px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <h1 id="home">Word Quest</h1>
+ <span class="pill" id="pts">0 points</span>
+ <span class="lvl">Level <span id="lvln">1</span><span class="lvlbar"><i id="lvlb" style="width:0"></i></span></span>
+</header>
+<main id="app"></main>
+<div class="modal" id="modal"><div class="card" id="modalc"></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="quokka" viewBox="0 0 200 220">
+   <ellipse cx="100" cy="212" rx="60" ry="8" fill="#000" opacity=".12"/>
+   <ellipse cx="100" cy="160" rx="58" ry="52" fill="#9a6b45"/>
+   <ellipse cx="100" cy="172" rx="34" ry="34" fill="#d9b48a"/>
+   <circle cx="48" cy="52" r="22" fill="#9a6b45"/><circle cx="48" cy="52" r="12" fill="#d99a8a"/>
+   <circle cx="152" cy="52" r="22" fill="#9a6b45"/><circle cx="152" cy="52" r="12" fill="#d99a8a"/>
+   <ellipse cx="100" cy="88" rx="62" ry="54" fill="#a8774f"/>
+   <ellipse cx="100" cy="74" rx="48" ry="26" fill="#b9885d" opacity=".6"/>
+   <ellipse cx="100" cy="108" rx="34" ry="26" fill="#d9b48a"/>
+   <circle cx="76" cy="84" r="9" fill="#1d130c"/><circle cx="124" cy="84" r="9" fill="#1d130c"/>
+   <circle cx="79" cy="81" r="3" fill="#fff"/><circle cx="127" cy="81" r="3" fill="#fff"/>
+   <ellipse cx="100" cy="100" rx="9" ry="6" fill="#1d130c"/>
+   <path d="M84 112 Q100 128 116 112" stroke="#1d130c" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <circle cx="66" cy="106" r="8" fill="#ff8c7a" opacity=".5"/><circle cx="134" cy="106" r="8" fill="#ff8c7a" opacity=".5"/>
+   <ellipse cx="62" cy="158" rx="12" ry="20" fill="#8a5d3b" transform="rotate(20 62 158)"/>
+   <ellipse cx="138" cy="158" rx="12" ry="20" fill="#8a5d3b" transform="rotate(-20 138 158)"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></symbol>
+  <symbol id="i-spell" viewBox="0 0 64 64"><rect x="4" y="12" width="56" height="40" rx="10" fill="#0b6e99"/><text x="32" y="42" font-family="Baloo 2,sans-serif" font-weight="800" font-size="26" text-anchor="middle" fill="#fff">abc</text><rect x="12" y="46" width="40" height="3" rx="2" fill="#ffc23d"/></symbol>
+  <symbol id="i-mean" viewBox="0 0 64 64"><circle cx="27" cy="27" r="17" fill="none" stroke="#ff6b4a" stroke-width="7"/><rect x="38" y="38" width="9" height="22" rx="4" transform="rotate(-45 42 49)" fill="#ff6b4a"/><circle cx="27" cy="27" r="10" fill="#ffc23d" opacity=".5"/></symbol>
+  <symbol id="i-build" viewBox="0 0 64 64"><rect x="4" y="38" width="24" height="18" rx="5" fill="#ffc23d"/><rect x="34" y="38" width="26" height="18" rx="5" fill="#ffc23d"/><rect x="16" y="14" width="30" height="18" rx="5" fill="#0b6e99"/><circle cx="56" cy="22" r="4" fill="#ff6b4a"/></symbol>
+ </defs>
+</svg>
+
+<script src="content/year2.js"></script>
+<script src="content/year3.js"></script>
+<script>
+/* Questions live in content/year2.js and content/year3.js (loaded above). */
+
+/* Word types for colour coding. Kid-friendly label shown in the legend. */
+const WT = {
+ n:{n:"noun",d:"naming word",c:"#1f6fd1"},pr:{n:"pronoun",d:"stands in for a noun",c:"#0e8f8f"},
+ v:{n:"verb",d:"doing or being word",c:"#d23f26"},adj:{n:"adjective",d:"describing word",c:"#8b3fc6"},
+ adv:{n:"adverb",d:"tells how, when or where",c:"#b85f00"},det:{n:"article",d:"the, a, my",c:"#5f6b78"},
+ prep:{n:"preposition",d:"position word",c:"#2c7d36"},conj:{n:"conjunction",d:"joining word",c:"#9a7400"},
+ p:{n:"punctuation",d:". , ?",c:"#3b3b3b"}};
+
+const MODES = {
+ spell:{name:"Spell It",icon:"i-spell",blurb:"Hear a word, read the clue, then spell it."},
+ mean:{name:"Word Detective",icon:"i-mean",blurb:"Work out what words mean and pick the right one."},
+ build:{name:"Sentence Builder",icon:"i-build",blurb:"Put the word tiles in order to build a sentence."}};
+const BADGES = [
+ {id:"first",n:"First round",d:"Finish any round"},
+ {id:"perfect",n:"Perfect!",d:"Get every question right"},
+ {id:"streak5",n:"On fire",d:"5 right in a row"},
+ {id:"all3",n:"Explorer",d:"Play all three games"},
+ {id:"p250",n:"Word collector",d:"Reach 250 points"},
+ {id:"p1000",n:"Word champion",d:"Reach 1000 points"},
+ {id:"nohint",n:"Sharp speller",d:"Spell a round with no hints"},
+ {id:"rounds10",n:"Keen learner",d:"Play 10 rounds"},
+ {id:"climb",n:"Year 3 climber",d:"Move up to Year 3 in a game"}];
+const ROUND = 6, KEY = "wordquest.v1", PER_LEVEL = 100;
+/* Ladder: a "strong" round is STRONG_SCORE+ right out of ROUND. STRONG_NEEDED strong Year 2 rounds unlock Year 3 for that game.
+   Year 3 rounds keep REVIEW Year 2 questions mixed in to reaffirm earlier skills. */
+const LADDER = ["y2","y3"], STRONG_SCORE = 5, STRONG_NEEDED = 3, REVIEW = 1;
+const CHEERS = ["Brilliant!","Nice one!","You got it!","Super!","Awesome!","Spot on!"];
+
+/* ============ STATE ============ */
+const blank = () => ({name:"",colours:true,lv:{spell:"y2",mean:"y2",build:"y2"},strong:{},points:0,best:0,badges:[],history:[],
+ stats:{spell:{r:0,ok:0,n:0,best:0},mean:{r:0,ok:0,n:0,best:0},build:{r:0,ok:0,n:0,best:0}}});
+let S = blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)); if(v&&v.stats) S=Object.assign(blank(),v);}catch(e){}
+const save = () => {try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const shuffle = a => {a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const $ = id => document.getElementById(id);
+const app = $("app");
+let G = null; // current game
+
+/* ============ SOUND + SPEECH ============ */
+let ac;
+function beep(good){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);
+ const t=ac.currentTime;o.frequency.setValueAtTime(good?660:220,t);if(good)o.frequency.setValueAtTime(880,t+.1);
+ g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3);}catch(e){}}
+function say(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-AU";u.rate=.85;
+ const v=speechSynthesis.getVoices().find(v=>/en-AU/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));
+ if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+
+/* ============ HEADER ============ */
+function header(){
+ $("pts").textContent=S.points+" points";
+ $("lvln").textContent=Math.floor(S.points/PER_LEVEL)+1;
+ $("lvlb").style.width=(S.points%PER_LEVEL)+"%";}
+$("home").onclick=()=>home();
+
+const quinn = (msg,cls="") => `<div class="quinnwrap"><div class="bubble">${esc(msg)}</div><svg class="quinn ${cls}" viewBox="0 0 200 220" role="img" aria-label="Quinn the quokka"><use href="#quokka"/></svg></div>`;
+
+/* ============ SCREENS ============ */
+function home(){
+ G=null;header();
+ if(!S.name){app.innerHTML=`<div class="hero"><div><h2>G'day! I'm Quinn.</h2><p>I'll help you collect points by spelling words, finding meanings and building sentences. What's your name?</p>
+  <form id="nf" class="row" style="margin-top:16px"><input id="nm" class="spellin" maxlength="20" autocomplete="off" placeholder="Your first name" aria-label="Your name" style="letter-spacing:0"><button class="btn">Let's go</button></form></div>${quinn("Hi there!")}</div>`;
+  $("nf").onsubmit=e=>{e.preventDefault();const v=$("nm").value.trim();if(v){S.name=v;save();home();}};$("nm").focus();return;}
+ app.innerHTML=`<div class="hero"><div><h2>Ready for a quest, ${esc(S.name)}?</h2><p>Pick a game. Each round has ${ROUND} questions. Get them right to earn points, keep your streak going for bonus points, and unlock badges. Each game starts with Year 2 skills. Get ${STRONG_NEEDED} strong rounds (${STRONG_SCORE} or more right) to climb to Year 3.</p></div>${quinn(S.points?`You have ${S.points} points!`:"Pick a game!")}</div>
+ <div class="modes">${Object.entries(MODES).map(([k,m])=>{const st=S.stats[k];
+  return `<button class="mode" data-m="${k}"><svg aria-hidden="true"><use href="#${m.icon}"/></svg><h3>${m.name}</h3><p>${m.blurb}</p>
+  <span class="stat">${ladderText(k)}</span><span class="stat">${st.r?`Played ${st.r} · best ${st.best} pts · ${Math.round(100*st.ok/Math.max(st.n,1))}% right`:"Not played yet"}</span></button>`;}).join("")}</div>
+ <div class="links"><button class="btn alt" id="prog">My progress and badges</button></div>`;
+ app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+ $("prog").onclick=progress;}
+
+function ladderText(k){const y=S.lv[k],idx=LADDER.indexOf(y),nxt=LADDER[idx+1];
+ if(!nxt)return `${CONTENT[y].label} level (with ${CONTENT[LADDER[idx-1]]?CONTENT[LADDER[idx-1]].label:""} review)`;
+ const n=S.strong[k+"."+y]||0;return `${CONTENT[y].label} · ${n} of ${STRONG_NEEDED} strong rounds to ${CONTENT[nxt].label}`;}
+function start(mode){
+ const y=S.lv[mode],idx=LADDER.indexOf(y),prev=LADDER[idx-1];
+ let items=shuffle(CONTENT[y][mode]).slice(0,ROUND);
+ if(prev){items=items.slice(0,ROUND-REVIEW).concat(shuffle(CONTENT[prev][mode]).slice(0,REVIEW));items=shuffle(items);}
+ G={mode,year:y,items,i:0,score:0,ok:0,streak:0,maxStreak:0,res:[],hints:0};
+ ask();}
+
+function frame(inner,msg){
+ const m=MODES[G.mode];
+ app.innerHTML=`<div class="card"><div class="gamehead"><h2>${m.name}</h2>
+  <div class="dots">${G.items.map((_,k)=>`<i class="${G.res[k]===true?"ok":G.res[k]===false?"bad":k===G.i?"now":""}"></i>`).join("")}</div>
+  <span class="pill" id="rs" style="background:var(--bg)">Round: ${G.score} pts</span><button class="btn alt" id="quit">Quit</button></div>
+  <div class="play"><div id="qa">${inner}</div><div class="side">${quinn(msg||"You can do it!")}<button class="btn nextbtn" id="nx" hidden>Next &rarr;</button></div></div></div>`;
+ $("quit").onclick=home;$("nx").onclick=next;}
+
+function ask(){
+ const it=G.items[G.i];G.tries=0;G.done=false;
+ if(G.mode==="spell"){
+  frame(`<p class="q">${esc(it.s).replace("___",'<span class="blank">&nbsp;</span>')}</p>
+   <p class="hint">Clue: ${esc(it.d)} · <span id="hl">${it.w.length} letters</span></p>
+   <div class="row" style="margin-bottom:12px"><button class="btn alt" id="hear">Hear the word</button><button class="btn alt" id="hnt">Show first letter</button></div>
+   <form id="sf" class="row"><input id="sp" class="spellin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the spelling"><button class="btn" id="chk">Check</button></form>
+   <div class="fb" id="fb"></div><div class="pop" id="pop"></div>`,"Listen, then type it.");
+  $("hear").onclick=()=>say(it.w+". "+it.s.replace("___",it.w)+". "+it.w);
+  $("hnt").onclick=()=>{G.hint=true;G.hints++;$("hl").textContent=`starts with "${it.w[0]}", ${it.w.length} letters`;$("hnt").disabled=true;};
+  G.hint=false;$("sp").focus();
+  $("sf").onsubmit=e=>{e.preventDefault();if(G.done)return next();const v=$("sp").value.trim().toLowerCase();if(!v)return;
+   if(v===it.w)right(G.tries?5:G.hint?8:10,`Yes! "${it.w}" is correct.`);
+   else if(!G.tries){G.tries=1;beep(false);fb("bad","Not quite, try once more.",markWrong(v,it.w));$("sp").select();}
+   else wrong(`The spelling is "${it.w}".`,"Say it slowly and look at each letter group.");};}
+ else if(G.mode==="mean"){
+  const order=shuffle(it.o.map((t,k)=>({t,k})));
+  G.hint=false;
+  frame(`<p class="q">${it.q.replace("___",'<span class="blank" id="bl">&nbsp;</span>')}</p><div class="row" style="margin-bottom:12px"><button class="btn alt" id="hnt">Hint</button></div><p class="hint hintbox" id="hb" hidden></p><div class="opts">${order.map(o=>`<button class="opt" data-k="${o.k}">${esc(o.t)}</button>`).join("")}</div>
+   <div class="fb" id="fb"></div><div class="pop" id="pop"></div>`,"Read carefully!");
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(G.done)return;const k=+b.dataset.k;
+   app.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.k===it.a)x.classList.add("ok");});
+   $("hnt").disabled=true;if($("bl"))$("bl").textContent=it.o[it.a];
+   if(k===it.a)right(G.hint?7:10,it.e);else{b.classList.add("bad");wrong("Not this time.",it.e);}
+});
+  $("hnt").onclick=()=>{G.hint=true;G.hints++;$("hb").textContent=it.h;$("hb").hidden=false;$("hnt").disabled=true;};}
+ else{
+  const gs=it.g.split(" ").concat(it.xg?it.xg.split(" "):[]);
+  const tiles=shuffle(it.t.concat(it.x||[]).map((t,k)=>({t,k,g:gs[k]})));
+  const cls=o=>S.colours?` style="background:${WT[o.g].c};color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.35)" title="${WT[o.g].n}"`:"";
+  const used=[...new Set(gs)].filter(g=>g!=="p");G.built=[];G.tiles=tiles;
+  frame(`<p class="q">Build the sentence.</p><div class="tray empty" id="tray" aria-live="polite"></div>
+   <div class="tiles" id="tiles">${tiles.map(o=>`<button class="tile ${/^[.,?!]$/.test(o.t)?"p":""}" data-k="${o.k}"${cls(o)}>${esc(o.t)}</button>`).join("")}</div>
+   <div class="legend">${S.colours?used.map(g=>`<span><i style="background:${WT[g].c}"></i><b>${WT[g].n}</b> ${WT[g].d}</span>`).join(""):""}
+    <label class="cswitch"><input type="checkbox" id="cs" ${S.colours?"checked":""}> Colour words</label></div>
+   <p class="hint hintbox" id="hb" hidden></p><div class="row"><button class="btn" id="chk">Check</button><button class="btn alt" id="clr">Clear</button><button class="btn alt" id="hnt">Hint</button></div>
+   <div class="fb" id="fb"></div><div class="why" id="why" hidden></div><div class="pop" id="pop"></div>`,(it.x?"One tile is a trick!":"Capital first, full stop last."));
+  const draw=()=>{const tr=$("tray");tr.classList.toggle("empty",!G.built.length);
+   tr.innerHTML=G.built.map((k,p)=>{const o=G.tiles.find(o=>o.k===k);return `<button class="tile" data-p="${p}"${cls(o)}>${esc(o.t)}</button>`;}).join("");
+   tr.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(G.done)return;G.built.splice(+b.dataset.p,1);draw();});
+   $("tiles").querySelectorAll(".tile").forEach(b=>b.classList.toggle("used",G.built.includes(+b.dataset.k)));};
+  $("tiles").querySelectorAll(".tile").forEach(b=>b.onclick=()=>{if(G.done)return;const k=+b.dataset.k;if(!G.built.includes(k)){G.built.push(k);draw();}});
+  $("clr").onclick=()=>{if(G.done)return;G.built=[];draw();};
+  $("cs").onchange=e=>{S.colours=e.target.checked;save();const keep=G.built.slice();ask();G.built=keep;$("tray").dispatchEvent(new Event("redraw"));};
+  $("tray").addEventListener("redraw",draw);
+  G.hint=false;
+  $("hnt").onclick=()=>{if(G.done)return;G.hint=true;G.hints++;$("hb").textContent=`${it.tip} The sentence starts with "${it.t[0]}".`;$("hb").hidden=false;$("hnt").disabled=true;};
+  $("chk").onclick=()=>{if(G.done)return next();const words=G.built.map(k=>G.tiles.find(o=>o.k===k).t),got=words.join("|");
+   /* sw: groups of word positions that may be in any order (e.g. items in a list) */
+   const canon=a=>{a=a.slice();for(const grp of it.sw||[]){const v=grp.map(i=>a[i]).sort();grp.forEach((i,j)=>a[i]=v[j]);}return a.join("|");};
+   const answers=[it.t].concat(it.alt||[]),ok=words.length===it.t.length&&answers.some(a=>canon(a)===canon(words));
+   const sent=(ok?words:it.t).join(" ").replace(/ ([.,?!])/g,"$1");
+   if(!words.length)return;
+   const why=()=>{const ix=it.t.map((_,k)=>k);$("why").innerHTML=`<p class="wsent">${ix.map(k=>`<span style="color:${WT[gs[k]].c}">${esc((ok?words:it.t)[k])}</span>`).join(" ").replace(/ (<span[^>]*>[.,?!]<\/span>)/g,"$1")}</p>`+
+     `<ul>${(it.ex||[]).map(e=>`<li><b>${esc(e[0])}</b> is ${/^[aeiou]/.test(e[1])?"an":"a"} <b>${esc(e[1])}</b> because ${esc(e[2])}.</li>`).join("")}</ul>`;$("why").hidden=false;};
+   if(ok){right(G.tries?5:G.hint?7:10,`"${sent}"`);why();}
+   else if(!G.tries){G.tries=1;beep(false);fb("bad","Almost! Check the order and the trick tile, then try again.",it.tip);}
+   else{$("hnt").disabled=true;wrong(`The sentence is: "${sent}"`,it.tip);why();}};}}
+
+function markWrong(v,w){let out="";for(let i=0;i<v.length;i++)out+=v[i]===w[i]?v[i]:"_";return `Letters in the right place: ${out}`;}
+function fb(cls,head,sub){const f=$("fb");f.className="fb "+cls;f.innerHTML=esc(head)+(sub?`<span>${esc(sub)}</span>`:"");}
+function right(base,msg){
+ G.done=true;G.streak++;G.maxStreak=Math.max(G.maxStreak,G.streak);G.ok++;G.res[G.i]=true;
+ const bonus=Math.min(G.streak-1,5)*2,pts=base+bonus;G.score+=pts;beep(true);$("rs").textContent=`Round: ${G.score} pts`;
+ fb("ok",CHEERS[Math.floor(Math.random()*CHEERS.length)],msg);
+ $("pop").textContent=`+${pts} points`+(bonus?` (streak ×${G.streak})`:"");
+ const q=app.querySelector(".quinn");if(q)q.classList.add("cheer");
+ const b=app.querySelector(".bubble");if(b)b.textContent=G.streak>=3?`${G.streak} in a row!`:"Great work!";
+ afterAnswer();}
+function wrong(head,sub){G.done=true;G.streak=0;G.res[G.i]=false;beep(false);fb("bad",head,sub);
+ const b=app.querySelector(".bubble");if(b)b.textContent="Keep going, you'll get the next one!";afterAnswer();}
+function afterAnswer(){const c=$("chk");if(c)c.hidden=true;const n=$("nx");n.textContent=G.i+1<G.items.length?"Next \u2192":"See my score \u2192";n.hidden=false;n.focus();
+ app.querySelectorAll(".dots i").forEach((d,k)=>{d.className=G.res[k]===true?"ok":G.res[k]===false?"bad":"";});}
+function next(){G.i++;if(G.i<G.items.length)ask();else finish();}
+
+function finish(){
+ const st=S.stats[G.mode],before=new Set(S.badges);
+ st.r++;st.ok+=G.ok;st.n+=G.items.length;st.best=Math.max(st.best,G.score);
+ const perfect=G.ok===G.items.length;if(perfect)G.score+=20;
+ let climbed=null;
+ if(G.ok>=STRONG_SCORE){const key=G.mode+"."+G.year;S.strong[key]=(S.strong[key]||0)+1;
+  const nxt=LADDER[LADDER.indexOf(G.year)+1];if(nxt&&S.strong[key]>=STRONG_NEEDED){S.lv[G.mode]=nxt;climbed=CONTENT[nxt].label;G.score+=50;}}
+ S.points+=G.score;
+ S.history.unshift({m:G.mode,y:G.year,s:G.score,ok:G.ok,n:G.items.length,d:new Date().toLocaleDateString("en-AU")});S.history=S.history.slice(0,30);
+ const earn=id=>{if(!S.badges.includes(id))S.badges.push(id);};
+ earn("first");if(perfect)earn("perfect");if(G.maxStreak>=5)earn("streak5");
+ if(Object.values(S.stats).every(s=>s.r>0))earn("all3");
+ if(S.points>=250)earn("p250");if(S.points>=1000)earn("p1000");
+ if(G.mode==="spell"&&!G.hints&&G.ok>=5)earn("nohint");
+ if(Object.values(S.stats).reduce((a,s)=>a+s.r,0)>=10)earn("rounds10");
+ save();header();
+ const stars=G.ok>=G.items.length?3:G.ok>=G.items.length-2?2:G.ok>=2?1:0;
+ if(climbed)earn("climb");const fresh=S.badges.filter(b=>!before.has(b)).map(id=>BADGES.find(b=>b.id===id));
+ app.innerHTML=`<div class="card center"><h2 style="font-size:40px">${stars===3?"Perfect round!":stars===2?"Great round!":stars===1?"Good effort!":"Keep practising!"}</h2>
+  <div class="stars">${[0,1,2].map(k=>`<svg fill="${k<stars?"#ffc23d":"var(--line)"}"><use href="#star"/></svg>`).join("")}</div>
+  <p class="q">You got ${G.ok} out of ${G.items.length} right and earned <b>${G.score} points</b>${perfect?" (including a 20 point perfect bonus)":""}.</p>
+  ${climbed?`<p class="q" style="color:var(--coral)">You climbed to ${esc(climbed)} in ${esc(MODES[G.mode].name)}! +50 bonus points</p>`:`<p class="hint">${esc(ladderText(G.mode))}</p>`}
+  ${fresh.length?`<p class="hint">New badge${fresh.length>1?"s":""}: <b>${fresh.map(b=>esc(b.n)).join(", ")}</b></p>`:""}
+  <div class="row" style="justify-content:center;margin-top:16px"><button class="btn" id="again">Play again</button><button class="btn alt" id="hm">Choose a game</button><button class="btn alt" id="pg">My progress</button></div></div>`;
+ const m=G.mode;$("again").onclick=()=>start(m);$("hm").onclick=home;$("pg").onclick=progress;}
+
+function progress(){
+ G=null;header();
+ const pct=s=>Math.round(100*s.ok/Math.max(s.n,1));
+ app.innerHTML=`<div class="card"><div class="gamehead"><h2>${esc(S.name||"My")}'s progress</h2><button class="btn alt" id="bk">Back</button></div>
+  <p class="q">${S.points} points · Level ${Math.floor(S.points/PER_LEVEL)+1} · ${S.badges.length} of ${BADGES.length} badges</p>
+  <div class="grid2">${Object.entries(MODES).map(([k,m])=>{const s=S.stats[k];return `<div class="statbox"><h3>${m.name}</h3>
+   <div class="meter"><i style="width:${pct(s)}%"></i></div><small>${esc(ladderText(k))}<br>${s.n?`${pct(s)}% right · ${s.r} rounds · best ${s.best} pts`:"Not played yet"}</small></div>`;}).join("")}</div>
+  <h3>Badges</h3><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges.includes(b.id)?"got":""}"><svg fill="${S.badges.includes(b.id)?"#ffc23d":"var(--soft)"}"><use href="#star"/></svg><b>${esc(b.n)}</b><small>${esc(b.d)}</small></div>`).join("")}</div>
+  <h3>Recent rounds</h3>${S.history.length?`<table><thead><tr><th>Date</th><th>Game</th><th>Year</th><th class="n">Right</th><th class="n">Points</th></tr></thead><tbody>
+   ${S.history.slice(0,10).map(h=>`<tr><td>${esc(h.d)}</td><td>${esc(MODES[h.m].name)}</td><td>${esc(h.y.slice(1))}</td><td class="n">${h.ok}/${h.n}</td><td class="n">${h.s}</td></tr>`).join("")}</tbody></table>`:`<p class="hint">No rounds yet. Play a game to see your scores here.</p>`}
+  <h3 style="margin-top:20px">For grown-ups</h3><p class="hint">Move a game up or down a year level by hand.</p>
+  <div class="row">${Object.entries(MODES).map(([k,m])=>`<label class="row" style="gap:6px">${m.name} <select data-lv="${k}" style="min-height:44px;border-radius:10px;padding:6px;background:var(--bg);border:2px solid var(--line)">${LADDER.map(y=>`<option value="${y}" ${S.lv[k]===y?"selected":""}>${esc(CONTENT[y].label)}</option>`).join("")}</select></label>`).join("")}</div>
+  <p class="note">Progress is saved in this browser on this device. <button class="btn alt" id="rst" style="font-size:14px;padding:4px 12px;min-height:36px">Reset progress</button></p></div>`;
+ $("bk").onclick=home;
+ app.querySelectorAll("[data-lv]").forEach(sel=>sel.onchange=()=>{S.lv[sel.dataset.lv]=sel.value;save();progress();});
+ $("rst").onclick=()=>{$("modalc").innerHTML=`<h3 style="font-size:26px">Start again?</h3><p>This clears the name, points, badges and scores saved in this browser.</p><div class="row"><button class="btn" id="yes">Yes, reset</button><button class="btn alt" id="no">Cancel</button></div>`;
+  $("modal").classList.add("on");$("no").onclick=()=>$("modal").classList.remove("on");
+  $("yes").onclick=()=>{S=blank();save();$("modal").classList.remove("on");home();};};}
+
+try{speechSynthesis.getVoices();}catch(e){}
+home();
+</script>
+</body>
+</html>

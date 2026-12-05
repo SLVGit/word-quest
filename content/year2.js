@@ -1,0 +1,58 @@
+/* Word Quest content: Year 2
+   Each item is tagged with the WA Curriculum (SCSA) English content description code it practises.
+   spell: w = word, s = sentence with ___, d = clue, c = code
+   mean:  q = question (HTML allowed, ___ = blank), o = options (first is correct, they are shuffled), a = 0, e = explanation, h = hint
+   build: t = tiles in correct order, x = trick tiles, g / xg = word types (n pr v adj adv det prep conj p),
+          sw = groups of positions that can be in any order, alt = other accepted orders, tip, ex = [word, type, reason] */
+window.CONTENT = window.CONTENT || {};
+CONTENT.y2 = {label:"Year 2",
+  spell:[
+   {w:"rain",s:"We stayed inside because of the ___.",d:"water falling from clouds",c:"WA2ELAP4"},
+   {w:"boat",s:"We sailed the ___ across the river.",d:"it floats on water",c:"WA2ELAP4"},
+   {w:"light",s:"Turn on the ___ so we can see.",d:"it helps us see in the dark",c:"WA2ELAP3"},
+   {w:"green",s:"The grass is ___ after the rain.",d:"the colour of leaves",c:"WA2ELAP4"},
+   {w:"play",s:"Can you come and ___ with me?",d:"to have fun with a game",c:"WA2ELAP4"},
+   {w:"said",s:"\"Hello,\" ___ the teacher.",d:"spoke (past)",c:"WA2ELAP5"},
+   {w:"they",s:"Where are ___ going?",d:"a word for other people",c:"WA2ELAP5"},
+   {w:"want",s:"I ___ a drink of water.",d:"to wish for something",c:"WA2ELAP5"},
+   {w:"jumped",s:"The frog ___ into the pond.",d:"jump + ed",c:"WA2ELAP6"},
+   {w:"playing",s:"We are ___ cricket at lunch.",d:"play + ing",c:"WA2ELAP6"},
+   {w:"friend",s:"My best ___ sits next to me.",d:"someone you like to be with",c:"WA2ELAP5"},
+   {w:"house",s:"Our ___ has a red door.",d:"a home",c:"WA2ELAP3"},
+   {w:"school",s:"We walk to ___ every morning.",d:"where you learn",c:"WA2ELAP3"},
+   {w:"little",s:"The ___ puppy was very cute.",d:"small",c:"WA2ELAP5"}],
+  mean:[
+   {q:"The <b>huge</b> whale swam past the boat. What does <b>huge</b> mean?",o:["very big","very fast","very old","very wet"],a:0,e:"Huge means very, very big.",h:"Describing words tell us more about a thing. Think about the size of a whale!",c:"WA2ELALA4"},
+   {q:"The <b>tiny</b> ant carried a crumb. What does <b>tiny</b> mean?",o:["very small","very loud","very brave","very hungry"],a:0,e:"Tiny means very small.",h:"Think about the size of an ant. Is it big or small?",c:"WA2ELALA4"},
+   {q:"Sam was <b>thirsty</b> after running. What did Sam need?",o:["a drink","a sleep","a book","a hat"],a:0,e:"Thirsty means you need a drink.",h:"Thirsty is a feeling in your mouth and throat. What fixes it?",c:"WA2ELALA4"},
+   {q:"Which word means <b>not happy</b>?",o:["unhappy","happily","happier","happiest"],a:0,e:"The prefix un- means not. Unhappy means not happy.",h:"A prefix is a small part added to the front of a word. \"un\" at the start means \"not\".",c:"WA2ELAP6"},
+   {q:"Which word belongs to the <b>play</b> word family?",o:["played","plate","plane","plum"],a:0,e:"Play + ed = played. It has the same base word.",h:"A word family shares the same base word. Look for the word with \"play\" inside it, plus an ending.",c:"WA2ELAP6"},
+   {q:"Pick the best word: The soup was so ___ that I blew on it.",o:["hot","cold","blue","quiet"],a:0,e:"You blow on soup when it is hot.",h:"Read the whole sentence. Why would you blow on soup?",c:"WA2ELALA4"},
+   {q:"The <b>fluffy</b> white dog sat on the mat. Which word describes how the dog feels to touch?",o:["fluffy","sat","mat","dog"],a:0,e:"Fluffy is an adjective. It tells us more about the dog.",h:"A describing word (an adjective) tells us what something is like. Which word describes the dog?",c:"WA2ELALA2"},
+   {q:"Which sentence uses commas in a list correctly?",o:["I like apples, pears and grapes.","I like, apples pears and grapes.","I like apples pears, and, grapes.","I, like apples pears and grapes."],a:0,e:"Commas go between the items in a list. The last two are joined by and.",h:"A list is a few things in a row. Commas go between the things, and \"and\" goes before the last one.",c:"WA2ELALA5"},
+   {q:"Which book title is written correctly?",o:["The Lost Kitten","the lost kitten","The lost kitten","the Lost kitten"],a:0,e:"Important words in a title start with a capital letter.",h:"In a title, the big important words start with a capital letter.",c:"WA2ELALA5"},
+   {q:"The children <b>giggled</b> at the funny clown. What does <b>giggled</b> mean?",o:["laughed","cried","shouted","slept"],a:0,e:"Giggled means laughed in a light, silly way.",h:"Think about what children do when a clown is funny.",c:"WA2ELALA4"},
+   {q:"What is the opposite of <b>happy</b>?",o:["sad","glad","fun","kind"],a:0,e:"Sad is the opposite of happy.",h:"The opposite is the very different feeling. What is the opposite of a smile?",c:"WA2ELALA4"},
+   {q:"Which word is the plural of <b>dog</b>?",o:["dogs","doges","dogz","doggs"],a:0,e:"Add -s to make more than one: dogs.",h:"Plural means more than one. For most words, just add s to the end: one cat, two cats.",c:"WA2ELAP6"},
+   {q:"Pick the right word: I have ___ cats at home.",o:["two", "to", "too"],a:0,e:"Two is the number 2.",h:"Which one is a number?",c:"WA2ELAP3"},
+   {q:"Pick the right word: We are going ___ the shops.",o:["to", "two", "too"],a:0,e:"To shows where you are going.",h:"Which little word shows where you're going? It's the shortest one.",c:"WA2ELAP3"},
+   {q:"Pick the right word: Can I come ___?",o:["too", "to", "two"],a:0,e:"Too means also. It has an extra o.",h:"This word means also. It has an extra o for extra!",c:"WA2ELAP3"},
+   {q:"Pick the right word: Dad will ___ some bread at the shop.",o:["buy", "by", "bye"],a:0,e:"Buy means to pay for something.",h:"Which word is about paying money? It has a u in it.",c:"WA2ELAP3"},
+   {q:"Pick the right word: The ___ is shining brightly.",o:["sun", "son"],a:0,e:"The sun is the star in the sky. A son is a boy in a family.",h:"Which one is up in the sky?",c:"WA2ELAP3"},
+   {q:"Pick the right word: I can ___ the birds singing.",o:["hear", "here"],a:0,e:"Hear has ear inside it, and you hear with your ear!",h:"Look for the word with ear inside it.",c:"WA2ELAP3"},
+   {q:"Pick the right word: Come over ___ and sit with me.",o:["here", "hear"],a:0,e:"Here is a place word, like there and where.",h:"Which word is about a place?",c:"WA2ELAP3"},
+   {q:"Pick the right word: I ___ the answer!",o:["know", "no", "now"],a:0,e:"Know has a silent k. It means you have it in your head.",h:"The word for having something in your head has a silent k.",c:"WA2ELAP3"},
+   {q:"Pick the right word: Our team ___ the game!",o:["won", "one"],a:0,e:"Won means you came first. One is the number 1.",h:"Which one is not a number?",c:"WA2ELAP3"},
+   {q:"Pick the right word: Please ___ your name on the page.",o:["write", "right"],a:0,e:"Write, with a silent w, means to put words on paper.",h:"The word for using a pencil starts with a silent w.",c:"WA2ELAP3"},
+   {q:"Pick the right word: I got a present ___ my birthday.",o:["for", "four"],a:0,e:"Four is the number 4. For is a little joining word.",h:"Which one is not a number?",c:"WA2ELAP3"}],
+  build:[
+   {t:["The","big","dog","ran","away","."],g:"det adj n v adv p",c:"WA2ELALA2",tip:"A noun group: the + adjective (big) + noun (dog).",ex:[["big","adjective","it describes the dog"],["ran","verb","it tells what the dog did"],["away","adverb","it tells where the dog ran"]]},
+   {t:["I","like","cats","and","Sam","likes","dogs","."],sw:[[2,6]],g:"pr v n conj n v n p",c:"WA2ELALA1",tip:"Two ideas joined with and make a compound sentence.",ex:[["I","pronoun","it takes the place of the speaker's name"],["and","conjunction","it joins two ideas together"],["Sam","noun","it names a person, so it starts with a capital"]]},
+   {t:["It","was","raining","so","we","stayed","inside","."],g:"pr v v conj pr v adv p",c:"WA2ELALA1",tip:"So joins two ideas and tells what happened because of the first.",ex:[["was raining","verb","these two words together tell what the weather was doing"],["so","conjunction","it joins the ideas and shows what happened because of the rain"],["inside","adverb","it tells where we stayed"]]},
+   {t:["We","bought","milk",",","bread","and","eggs","."],sw:[[2,4,6]],g:"pr v n p n conj n p",c:"WA2ELALA5",tip:"Use a comma between items in a list.",ex:[["milk, bread, eggs","nouns","they name the things we bought"],["bought","verb","it tells what we did"],[",","comma","it separates the items in the list"]]},
+   {t:["My","little","brother","is","three","."],x:["are"],g:"det adj n v adj p",xg:"v",c:"WA2ELALA2",tip:"One brother is, more than one are.",ex:[["little","adjective","it describes the brother"],["is","verb","it links the brother to how old he is"],["three","adjective","it describes the brother's age"]]},
+   {t:["She","was","tired","but","she","kept","playing","."],g:"pr v adj conj pr v v p",c:"WA2ELALA1",tip:"But joins two ideas that are different.",ex:[["She","pronoun","it takes the place of a girl's name"],["tired","adjective","it describes how she felt"],["but","conjunction","it joins two ideas that are different"]]},
+   {t:["The","red","kite","flew","high","."],x:["fly"],g:"det adj n v adv p",xg:"v",c:"WA2ELALA2",tip:"Flew tells us it already happened.",ex:[["red","adjective","it describes the kite"],["flew","verb","it tells what the kite did (in the past)"],["high","adverb","it tells where the kite flew"]]},
+   {t:["Can","we","go","to","the","park","?"],x:["."],g:"v pr v prep det n p",xg:"p",c:"WA2ELALA5",tip:"A question ends with a question mark.",ex:[["we","pronoun","it takes the place of our names"],["to","preposition","it shows where we want to go"],["?","question mark","it shows the sentence is asking something"]]},
+   {t:["Mum","packed","apples",",","carrots","and","cheese","."],sw:[[2,4,6]],g:"n v n p n conj n p",c:"WA2ELALA5",tip:"Commas separate the items in a list.",ex:[["Mum","noun","it names a person"],["packed","verb","it tells what Mum did"],["apples, carrots, cheese","nouns","they name the things in the list"]]},
+   {t:["The","tall","girl","kicked","the","ball","."],g:"det adj n v det n p",c:"WA2ELALA2",tip:"The tall girl is a noun group. Capital letter at the start!",ex:[["tall","adjective","it describes the girl"],["kicked","verb","it tells what the girl did"],["ball","noun","it names the thing she kicked"]]}]};

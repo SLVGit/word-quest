@@ -7,6 +7,12 @@
 window.CONTENT = window.CONTENT || {};
 CONTENT.y2 = {label:"Year 2",
   spell:[
+   {w:"cake",s:"We had chocolate ___ for my birthday.",d:"a sweet treat (a_e)",c:"WA2ELAP4"},
+   {w:"bike",s:"I rode my ___ to school.",d:"it has two wheels (i_e)",c:"WA2ELAP4"},
+   {w:"home",s:"We went ___ after the park.",d:"where you live (o_e)",c:"WA2ELAP4"},
+   {w:"sleep",s:"Babies ___ a lot.",d:"what you do at night (ee)",c:"WA2ELAP4"},
+   {w:"shark",s:"A ___ swam past the boat.",d:"a big fish with sharp teeth (sh, ar)",c:"WA2ELAP3"},
+   {w:"smiled",s:"Grandma ___ at me.",d:"smile + d",c:"WA2ELAP6"},
    {w:"rain",s:"We stayed inside because of the ___.",d:"water falling from clouds",c:"WA2ELAP4"},
    {w:"boat",s:"We sailed the ___ across the river.",d:"it floats on water",c:"WA2ELAP4"},
    {w:"light",s:"Turn on the ___ so we can see.",d:"it helps us see in the dark",c:"WA2ELAP3"},
@@ -55,4 +61,14 @@ CONTENT.y2 = {label:"Year 2",
    {t:["The","red","kite","flew","high","."],x:["fly"],g:"det adj n v adv p",xg:"v",c:"WA2ELALA2",tip:"Flew tells us it already happened.",ex:[["red","adjective","it describes the kite"],["flew","verb","it tells what the kite did (in the past)"],["high","adverb","it tells where the kite flew"]]},
    {t:["Can","we","go","to","the","park","?"],x:["."],g:"v pr v prep det n p",xg:"p",c:"WA2ELALA5",tip:"A question ends with a question mark.",ex:[["we","pronoun","it takes the place of our names"],["to","preposition","it shows where we want to go"],["?","question mark","it shows the sentence is asking something"]]},
    {t:["Mum","packed","apples",",","carrots","and","cheese","."],sw:[[2,4,6]],g:"n v n p n conj n p",c:"WA2ELALA5",tip:"Commas separate the items in a list.",ex:[["Mum","noun","it names a person"],["packed","verb","it tells what Mum did"],["apples, carrots, cheese","nouns","they name the things in the list"]]},
-   {t:["The","tall","girl","kicked","the","ball","."],g:"det adj n v det n p",c:"WA2ELALA2",tip:"The tall girl is a noun group. Capital letter at the start!",ex:[["tall","adjective","it describes the girl"],["kicked","verb","it tells what the girl did"],["ball","noun","it names the thing she kicked"]]}]};
+   {t:["The","tall","girl","kicked","the","ball","."],g:"det adj n v det n p",c:"WA2ELALA2",tip:"The tall girl is a noun group. Capital letter at the start!",ex:[["tall","adjective","it describes the girl"],["kicked","verb","it tells what the girl did"],["ball","noun","it names the thing she kicked"]]},
+   {t:["The","hungry","puppy","ate","its","dinner","."],g:"det adj n v det n p",c:"WA2ELALA2",tip:"The hungry puppy is a noun group.",ex:[["hungry","adjective","it describes the puppy"],["ate","verb","it tells what the puppy did"]]},
+   {t:["I","wanted","a","drink","so","I","asked","Mum","."],g:"pr v det n conj pr v n p",c:"WA2ELALA1",tip:"So joins two ideas: what I wanted and what I did.",ex:[["so","conjunction","it joins the two ideas and shows what happened next"],["Mum","noun","it names a person"]]},
+   {t:["We","packed","hats",",","towels","and","sunscreen","."],sw:[[2,4,6]],g:"pr v n p n conj n p",c:"WA2ELALA5",tip:"Commas go between the things in a list.",ex:[["hats, towels, sunscreen","nouns","they name the things we packed"],[",","comma","it separates the list items"]]},
+   {t:["Ella","can","swim","but","she","cannot","dive","."],g:"n v v conj pr v v p",c:"WA2ELALA1",tip:"But joins two ideas that are different.",ex:[["but","conjunction","it joins two different ideas"],["she","pronoun","it takes the place of Ella"]]},
+   {t:["The","little","brown","mouse","ran","home","."],g:"det adj adj n v adv p",c:"WA2ELALA2",tip:"Two describing words can go before the noun.",ex:[["little brown","adjectives","they describe the mouse"],["home","adverb","it tells where the mouse ran"]]},
+   {t:["Dad","went","to","the","shop","and","bought","milk","."],g:"n v prep det n conj v n p",c:"WA2ELALA1",tip:"And joins two things Dad did.",ex:[["and","conjunction","it joins two actions"],["went, bought","verbs","they tell what Dad did"]]},
+   {t:["My","friend","lives","in","Bunbury","."],x:["bunbury"],g:"det n v prep n p",xg:"n",c:"WA2ELALA5",tip:"Place names start with a capital letter.",ex:[["Bunbury","noun","it names a place, so it has a capital"]]},
+   {t:["Do","you","like","red",",","blue","or","green","?"],sw:[[3,5,7]],g:"v pr v adj p adj conj adj p",c:"WA2ELALA5",tip:"A list in a question still needs commas, and a question mark at the end.",ex:[[",","comma","it separates the colours"],["or","conjunction","it joins the last choice"],["?","question mark","it's a question"]]},
+   {t:["It","was","sunny","so","we","went","to","the","beach","."],g:"pr v adj conj pr v prep det n p",c:"WA2ELALA1",tip:"So shows what happened because it was sunny.",ex:[["so","conjunction","it joins the cause and what happened"],["sunny","adjective","it describes the weather"]]},
+   {t:["A","big","wave","knocked","me","over","!"],x:["?"],g:"det adj n v pr adv p",xg:"p",c:"WA2ELALA5",tip:"An exciting sentence can end with an exclamation mark.",ex:[["!","exclamation mark","it shows surprise"],["big","adjective","it describes the wave"]]}]};

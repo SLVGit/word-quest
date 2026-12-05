@@ -7,6 +7,12 @@
 window.CONTENT = window.CONTENT || {};
 CONTENT.y3 = {label:"Year 3",
   spell:[
+   {w:"stopped",s:"The car ___ at the lights.",d:"stop + ed (double the p)",c:"WA3ELAP4"},
+   {w:"hoping",s:"I am ___ it will be sunny.",d:"hope + ing (drop the e)",c:"WA3ELAP4"},
+   {w:"unkind",s:"It is ___ to leave someone out.",d:"un + kind",c:"WA3ELAP4"},
+   {w:"children",s:"The ___ played in the sand.",d:"more than one child",c:"WA3ELAP3"},
+   {w:"climb",s:"Can you ___ the tree?",d:"go up using hands and feet (silent b)",c:"WA3ELAP2"},
+   {w:"eight",s:"A spider has ___ legs.",d:"the number 8 (eigh)",c:"WA3ELAP2"},
    {w:"because",s:"I wore a hat ___ it was sunny.",d:"for the reason that",c:"WA3ELAP3"},
    {w:"would",s:"___ you like a sandwich?",d:"sounds like wood",c:"WA3ELAP3"},
    {w:"their",s:"The kids rode ___ bikes.",d:"belonging to them",c:"WA3ELAP3"},
@@ -58,4 +64,14 @@ CONTENT.y3 = {label:"Year 3",
    {t:["The","birds","sing","in","the","morning","."],x:["sings"],g:"det n v prep det n p",xg:"v",c:"WA3ELALA1",tip:"Birds (more than one) sing.",ex:[["birds","noun","it is plural, more than one bird"],["sing","verb","many birds sing, so no s on the verb"],["in the morning","preposition group","it tells when they sing"]]},
    {t:["Where","is","my","red","hat","?"],g:"adv v det adj n p",c:"WA3ELALA1",tip:"Questions often start with where, what, who or why.",ex:[["Where","adverb","it is a question word asking about place"],["red","adjective","it describes the hat"],["hat","noun","it names the thing that is lost"]]},
    {t:["Tomorrow","we","will","visit","Grandma","."],x:["visited"],g:"adv pr v v n p",xg:"v",c:"WA3ELALA3",tip:"Tomorrow is the future, so we use will visit.",ex:[["will visit","verb","will shows it happens in the future"],["Tomorrow","adverb","it tells when"],["Grandma","noun","it names a person, so it has a capital"]]},
-   {t:["The","cat's","bowl","is","empty","."],x:["cats"],g:"det n n v adj p",xg:"n",c:"WA3ELALA6",tip:"The apostrophe shows the bowl belongs to the cat.",ex:[["cat's","noun","the apostrophe + s shows the bowl belongs to the cat"],["empty","adjective","it describes the bowl"]]}]};
+   {t:["The","cat's","bowl","is","empty","."],x:["cats"],g:"det n n v adj p",xg:"n",c:"WA3ELALA6",tip:"The apostrophe shows the bowl belongs to the cat.",ex:[["cat's","noun","the apostrophe + s shows the bowl belongs to the cat"],["empty","adjective","it describes the bowl"]]},
+   {t:["The","girls","are","playing","cricket","."],x:["is"],g:"det n v v n p",xg:"v",c:"WA3ELALA1",tip:"Girls (more than one) are playing.",ex:[["are playing","verb","girls is plural, so we use are"],["cricket","noun","it names the sport"]]},
+   {t:["My","brother","doesn't","like","broccoli","."],x:["don't"],g:"det n v v n p",xg:"v",c:"WA3ELALA1",tip:"One brother doesn't. Many people don't.",ex:[["doesn't","verb","it is short for does not; one brother does"],["broccoli","noun","it names a food"]]},
+   {t:["I'm","going","to","the","beach","tomorrow","."],x:["Im"],g:"pr v prep det n adv p",xg:"pr",c:"WA3ELALA6",tip:"I'm is short for I am. The apostrophe shows the missing letter.",ex:[["I'm","contraction","the apostrophe replaces the a in I am"],["tomorrow","adverb","it tells when"]]},
+   {t:["The","teacher's","desk","was","very","messy","."],x:["teachers"],g:"det n n v adv adj p",xg:"n",c:"WA3ELALA6",tip:"The desk belongs to the teacher.",ex:[["teacher's","possessive noun","apostrophe + s shows the desk belongs to the teacher"],["messy","adjective","it describes the desk"]]},
+   {t:["Last","night","we","watched","a","movie","."],x:["watch"],g:"adj n pr v det n p",xg:"v",c:"WA3ELALA3",tip:"Last night is the past, so use watched.",ex:[["watched","verb","the -ed shows it happened in the past"],["Last night","time phrase","it tells when"]]},
+   {t:["She","thinks","the","answer","is","seven","."],x:["think"],g:"pr v det n v adj p",xg:"v",c:"WA3ELALA2",tip:"Thinks is a thinking verb. She thinks, not she think.",ex:[["thinks","verb","a thinking verb, not a doing verb"],["She","pronoun","it takes the place of a girl's name"]]},
+   {t:["The","dogs","were","barking","loudly","."],x:["was"],g:"det n v v adv p",xg:"v",c:"WA3ELALA1",tip:"Dogs (plural) were barking.",ex:[["were barking","verb","dogs is plural, so we use were"],["loudly","adverb","it tells how they barked"]]},
+   {t:["We","can't","go","outside","because","it","is","raining","."],g:"pr v v adv conj pr v v p",c:"WA3ELALA1",tip:"Because joins two clauses and gives the reason.",ex:[["can't","contraction","short for cannot"],["because","conjunction","it gives the reason"]]},
+   {t:["The","wind","blew","and","the","trees","shook","."],x:["blowed"],g:"det n v conj det n v p",xg:"v",c:"WA3ELALA3",tip:"Blew is the past tense of blow. There's no such word as blowed.",ex:[["blew","verb","the past tense of blow"],["and","conjunction","it joins two clauses"]]},
+   {t:["You","must","wear","a","hat","outside","."],x:["might"],g:"pr v v det n adv p",xg:"v",c:"WA3ELAI2",tip:"Must is a strong word for a rule.",ex:[["must","modal verb","it makes the sentence strong, like a rule"],["outside","adverb","it tells where"]]}]};

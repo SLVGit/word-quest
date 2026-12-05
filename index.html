@@ -85,6 +85,18 @@ main{max-width:980px;margin:0 auto;padding:clamp(18px,3vw,36px) max(4vw,14px) 60
 .why{margin-top:12px;background:var(--bg);border-radius:14px;padding:12px 16px}
 .why .wsent{font-size:22px;font-weight:800;margin:0 0 6px}
 .why ul{margin:0;padding-left:20px}
+.me{display:flex;align-items:center;gap:8px;font-weight:800;margin-right:auto}
+.me svg{background:#fff;border-radius:50%;padding:3px}
+.top h1{margin-right:0}
+.setup{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center}
+.setup h2{font-size:clamp(30px,4vw,42px)}
+.step{font-size:22px;margin:22px 0 10px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.ic,.yr{background:var(--bg);border:3px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;font-weight:700;font-size:14px}
+.ic[aria-checked=true],.yr[aria-checked=true]{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,var(--bg))}
+.years{display:flex;flex-wrap:wrap;gap:10px}
+.yr{font-size:18px;padding:12px 20px;flex-direction:row}
+#sfb{display:none}
 .pop{font-family:"Baloo 2";font-size:28px;color:var(--coral);text-align:center;min-height:36px}
 .stars{display:flex;justify-content:center;gap:10px;margin:10px 0}
 .stars svg{width:64px;height:64px}
@@ -110,12 +122,13 @@ td.n{text-align:right}
 .cheer{animation:bounce .5s ease 2}
 @media (prefers-reduced-motion:reduce){.cheer{animation:none}.mode{transition:none}}
 @media(max-width:760px){.modes,.grid2{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr) 120px}.play{grid-template-columns:minmax(0,1fr)}.play .side .quinnwrap{display:none}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.hero .quinnwrap{max-width:160px;margin:0 auto;order:-1}.opts{grid-template-columns:minmax(0,1fr)}.top h1{font-size:24px}}
+@media(max-width:600px){.setup{grid-template-columns:minmax(0,1fr)}.setup .quinnwrap{display:none}.me span{display:none}.hero{grid-template-columns:minmax(0,1fr)}.hero .quinnwrap{max-width:160px;margin:0 auto;order:-1}.opts{grid-template-columns:minmax(0,1fr)}.top h1{font-size:24px}}
 </style>
 </head>
 <body>
 <header class="top">
  <h1 id="home">Word Quest</h1>
+ <span class="me" id="me"></span>
  <span class="pill" id="pts">0 points</span>
  <span class="lvl">Level <span id="lvln">1</span><span class="lvlbar"><i id="lvlb" style="width:0"></i></span></span>
 </header>
@@ -148,10 +161,13 @@ td.n{text-align:right}
  </defs>
 </svg>
 
+<script src="content/year1.js"></script>
 <script src="content/year2.js"></script>
 <script src="content/year3.js"></script>
+<script src="content/year4.js"></script>
+<script src="content/year5.js"></script>
 <script>
-/* Questions live in content/year2.js and content/year3.js (loaded above). */
+/* Questions live in content/year1.js ... content/year5.js (loaded above). */
 
 /* Word types for colour coding. Kid-friendly label shown in the legend. */
 const WT = {
@@ -174,15 +190,37 @@ const BADGES = [
  {id:"p1000",n:"Word champion",d:"Reach 1000 points"},
  {id:"nohint",n:"Sharp speller",d:"Spell a round with no hints"},
  {id:"rounds10",n:"Keen learner",d:"Play 10 rounds"},
- {id:"climb",n:"Year 3 climber",d:"Move up to Year 3 in a game"}];
+ {id:"climb",n:"Year climber",d:"Move up a year in any game"},
+ {id:"top",n:"Summit",d:"Reach the top year in a game"}];
 const ROUND = 6, KEY = "wordquest.v1", PER_LEVEL = 100;
+/* Player icons: pick one that matches your interests. Simple SVG drawings, 64x64. */
+const ICONS = [
+ {id:"soccer",n:"Soccer",s:'<circle cx="32" cy="32" r="26" fill="#fff" stroke="#222" stroke-width="3"/><path d="M32 20l10 7-4 12H26l-4-12z" fill="#222"/><path d="M32 6v14M42 27l14-4M38 39l8 13M26 39l-8 13M22 27L8 23" stroke="#222" stroke-width="3"/>'},
+ {id:"footy",n:"Footy",s:'<ellipse cx="32" cy="32" rx="27" ry="17" transform="rotate(-30 32 32)" fill="#c0392b"/><path d="M22 40l20-16M27 37l-3-4M32 33l-3-4M37 29l-3-4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'},
+ {id:"cricket",n:"Cricket",s:'<rect x="27" y="6" width="10" height="40" rx="4" fill="#e3b778" transform="rotate(25 32 32)"/><rect x="29" y="40" width="6" height="18" rx="2" fill="#5b3a1a" transform="rotate(25 32 32)"/><circle cx="48" cy="48" r="8" fill="#c0392b"/><path d="M42 46q6 4 12 0" stroke="#fff" stroke-width="1.5" fill="none"/>'},
+ {id:"flower",n:"Flower",s:'<g fill="#ff7aa8"><circle cx="32" cy="16" r="10"/><circle cx="47" cy="27" r="10"/><circle cx="42" cy="45" r="10"/><circle cx="22" cy="45" r="10"/><circle cx="17" cy="27" r="10"/></g><circle cx="32" cy="32" r="9" fill="#ffc23d"/>'},
+ {id:"dino",n:"Dinosaur",s:'<path d="M8 50q4-20 22-22 4-14 16-14 10 0 10 8 0 6-8 6h-4q0 18-12 24v6h-6v-6h-6v6h-6v-8z" fill="#3fa34d"/><circle cx="46" cy="20" r="2.5" fill="#111"/><path d="M20 30l3-6 3 5 3-6 3 5" fill="#2c7d36"/>'},
+ {id:"rocket",n:"Rocket",s:'<path d="M32 4q14 12 12 34H20Q18 16 32 4z" fill="#e8eef2" stroke="#33475b" stroke-width="2"/><circle cx="32" cy="22" r="6" fill="#4fc0e8" stroke="#33475b" stroke-width="2"/><path d="M20 30l-8 14 8-2zM44 30l8 14-8-2z" fill="#d23f26"/><path d="M25 40q7 22 14 0z" fill="#ffc23d"/>'},
+ {id:"cat",n:"Cat",s:'<path d="M14 26L16 6l12 12h8l12-12 2 20q4 6 4 12 0 20-22 20T10 38q0-6 4-12z" fill="#f0a04b"/><circle cx="24" cy="34" r="3" fill="#111"/><circle cx="40" cy="34" r="3" fill="#111"/><path d="M29 42l3 3 3-3M10 44h12M42 44h12" stroke="#111" stroke-width="2" fill="none"/>'},
+ {id:"dog",n:"Dog",s:'<ellipse cx="32" cy="36" rx="20" ry="20" fill="#c8a27a"/><ellipse cx="13" cy="30" rx="7" ry="15" fill="#7a5233"/><ellipse cx="51" cy="30" rx="7" ry="15" fill="#7a5233"/><circle cx="25" cy="32" r="3" fill="#111"/><circle cx="39" cy="32" r="3" fill="#111"/><ellipse cx="32" cy="42" rx="5" ry="4" fill="#111"/><path d="M32 46v5" stroke="#111" stroke-width="2"/>'},
+ {id:"music",n:"Music",s:'<path d="M24 46V14l28-6v32" stroke="#33475b" stroke-width="5" fill="none"/><ellipse cx="18" cy="46" rx="8" ry="6" fill="#8b3fc6"/><ellipse cx="46" cy="40" rx="8" ry="6" fill="#8b3fc6"/>'},
+ {id:"art",n:"Art",s:'<path d="M32 6C14 6 6 20 6 32s10 24 22 24c6 0 6-6 2-9-3-3 0-7 4-7h8c10 0 16-6 16-14C58 14 46 6 32 6z" fill="#f4d9a8"/><circle cx="20" cy="22" r="5" fill="#d23f26"/><circle cx="34" cy="16" r="5" fill="#1f6fd1"/><circle cx="46" cy="26" r="5" fill="#3fa34d"/><circle cx="18" cy="38" r="5" fill="#ffc23d"/>'},
+ {id:"surf",n:"Surfing",s:'<path d="M4 44q10-10 20 0t20 0 18 0v16H4z" fill="#0b6e99"/><ellipse cx="34" cy="26" rx="8" ry="24" transform="rotate(40 34 26)" fill="#ff6b4a"/><path d="M22 38L46 14" stroke="#fff" stroke-width="2"/>'},
+ {id:"car",n:"Cars",s:'<path d="M8 40l6-14q2-4 6-4h22q4 0 7 4l7 14v8H8z" fill="#1f6fd1"/><path d="M18 26h12v10H14zM34 26h10l5 10H34z" fill="#bfe6f5"/><circle cx="20" cy="48" r="7" fill="#222"/><circle cx="46" cy="48" r="7" fill="#222"/>'},
+ {id:"horse",n:"Horses",s:'<path d="M16 58V36q0-20 16-26l4-6 4 8q10 6 10 18l-6 4-8-4-4 4v24z" fill="#8a5d3b"/><path d="M30 12q-8 6-10 20" stroke="#3b2414" stroke-width="5" fill="none"/><circle cx="40" cy="22" r="2.5" fill="#111"/>'},
+ {id:"space",n:"Space",s:'<circle cx="30" cy="34" r="18" fill="#8b3fc6"/><ellipse cx="30" cy="34" rx="28" ry="7" fill="none" stroke="#ffc23d" stroke-width="3" transform="rotate(-20 30 34)"/><circle cx="52" cy="10" r="3" fill="#ffc23d"/><circle cx="8" cy="12" r="2" fill="#ffc23d"/>'},
+ {id:"games",n:"Games",s:'<rect x="6" y="20" width="52" height="28" rx="14" fill="#33475b"/><path d="M18 28v12M12 34h12" stroke="#fff" stroke-width="4"/><circle cx="42" cy="30" r="3.5" fill="#ff6b4a"/><circle cx="49" cy="37" r="3.5" fill="#ffc23d"/>'},
+ {id:"book",n:"Reading",s:'<path d="M6 14q14-6 26 2v38q-12-8-26-2z" fill="#1f6fd1"/><path d="M58 14q-14-6-26 2v38q12-8 26-2z" fill="#4fc0e8"/><path d="M32 16v38" stroke="#0d3b52" stroke-width="2"/>'}];
+const iconSvg = (id,size=40) => {const ic=ICONS.find(i=>i.id===id)||ICONS[0];return `<svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true">${ic.s}</svg>`;};
+const yearName = y => CONTENT[y]?CONTENT[y].label:y;
+
 /* Ladder: a "strong" round is STRONG_SCORE+ right out of ROUND. STRONG_NEEDED strong Year 2 rounds unlock Year 3 for that game.
    Year 3 rounds keep REVIEW Year 2 questions mixed in to reaffirm earlier skills. */
-const LADDER = ["y2","y3"], STRONG_SCORE = 5, STRONG_NEEDED = 3, REVIEW = 1;
+const LADDER = ["y1","y2","y3","y4","y5"].filter(y=>window.CONTENT&&CONTENT[y]), STRONG_SCORE = 5, STRONG_NEEDED = 3, REVIEW = 1;
 const CHEERS = ["Brilliant!","Nice one!","You got it!","Super!","Awesome!","Spot on!"];
 
 /* ============ STATE ============ */
-const blank = () => ({name:"",colours:true,lv:{spell:"y2",mean:"y2",build:"y2"},strong:{},points:0,best:0,badges:[],history:[],
+const blank = () => ({name:"",icon:"",start:"",colours:true,lv:{spell:"y2",mean:"y2",build:"y2"},strong:{},points:0,best:0,badges:[],history:[],
  stats:{spell:{r:0,ok:0,n:0,best:0},mean:{r:0,ok:0,n:0,best:0},build:{r:0,ok:0,n:0,best:0}}});
 let S = blank();
 try{const v=JSON.parse(localStorage.getItem(KEY)); if(v&&v.stats) S=Object.assign(blank(),v);}catch(e){}
@@ -205,6 +243,7 @@ function say(text){try{const u=new SpeechSynthesisUtterance(text);u.lang="en-AU"
 /* ============ HEADER ============ */
 function header(){
  $("pts").textContent=S.points+" points";
+ $("me").innerHTML=S.name&&S.icon?`${iconSvg(S.icon,30)}<span>${esc(S.name)}</span>`:"";
  $("lvln").textContent=Math.floor(S.points/PER_LEVEL)+1;
  $("lvlb").style.width=(S.points%PER_LEVEL)+"%";}
 $("home").onclick=()=>home();
@@ -212,12 +251,36 @@ $("home").onclick=()=>home();
 const quinn = (msg,cls="") => `<div class="quinnwrap"><div class="bubble">${esc(msg)}</div><svg class="quinn ${cls}" viewBox="0 0 200 220" role="img" aria-label="Quinn the quokka"><use href="#quokka"/></svg></div>`;
 
 /* ============ SCREENS ============ */
+function setup(edit){
+ G=null;header();
+ let icon=S.icon||"",start=S.start||"";
+ app.innerHTML=`<div class="card"><div class="setup">
+  <div><h2>${edit?"Change your player":"G'day! I'm Quinn."}</h2><p class="hint">${edit?"Pick a new name or icon.":"I'll help you collect points by spelling words, finding meanings and building sentences. Let's set up your player."}</p></div>
+  ${quinn(edit?"Looking good!":"Hi there!")}</div>
+  <form id="nf">
+  <h3 class="step">1. What's your name?</h3>
+  <input id="nm" class="spellin" maxlength="20" autocomplete="off" placeholder="Your first name" aria-label="Your name" style="letter-spacing:0;width:100%;max-width:360px" value="${esc(S.name)}">
+  <h3 class="step">2. Pick an icon</h3>
+  <div class="icons" role="radiogroup" aria-label="Player icon">${ICONS.map(i=>`<button type="button" class="ic" role="radio" data-i="${i.id}" aria-checked="${i.id===icon}">${iconSvg(i.id,48)}<span>${i.n}</span></button>`).join("")}</div>
+  ${edit?"":`<h3 class="step">3. Which year are you in?</h3><p class="hint">Grown-ups: pick the year to start at. Each game moves up a year after ${STRONG_NEEDED} strong rounds.</p>
+  <div class="years" role="radiogroup" aria-label="Starting year">${LADDER.map(y=>`<button type="button" class="yr" role="radio" data-y="${y}" aria-checked="${y===start}">${esc(yearName(y))}</button>`).join("")}</div>`}
+  <div class="row" style="margin-top:20px"><button class="btn" id="go">${edit?"Save":"Let's go"}</button>${edit?`<button type="button" class="btn alt" id="cn">Cancel</button>`:""}</div>
+  <p class="fb bad" id="sfb"></p></form></div>`;
+ const pick=(sel,attr,set)=>app.querySelectorAll(sel).forEach(b=>b.onclick=()=>{app.querySelectorAll(sel).forEach(x=>x.setAttribute("aria-checked","false"));b.setAttribute("aria-checked","true");set(b.dataset[attr]);});
+ pick(".ic","i",v=>icon=v);pick(".yr","y",v=>start=v);
+ if(edit)$("cn").onclick=progress;
+ $("nf").onsubmit=e=>{e.preventDefault();const v=$("nm").value.trim();
+  const miss=!v?"Type your name first.":!icon?"Pick an icon.":!start&&!edit?"Pick your year.":"";
+  if(miss){const f=$("sfb");f.textContent=miss;f.style.display="block";return;}
+  S.name=v;S.icon=icon;
+  if(!edit){S.start=start;for(const k in S.lv){const cur=LADDER.indexOf(S.lv[k]);if(!S.stats[k].r||cur<LADDER.indexOf(start))S.lv[k]=start;}}
+  save();edit?progress():home();};
+ if(!S.name)$("nm").focus();}
+
 function home(){
  G=null;header();
- if(!S.name){app.innerHTML=`<div class="hero"><div><h2>G'day! I'm Quinn.</h2><p>I'll help you collect points by spelling words, finding meanings and building sentences. What's your name?</p>
-  <form id="nf" class="row" style="margin-top:16px"><input id="nm" class="spellin" maxlength="20" autocomplete="off" placeholder="Your first name" aria-label="Your name" style="letter-spacing:0"><button class="btn">Let's go</button></form></div>${quinn("Hi there!")}</div>`;
-  $("nf").onsubmit=e=>{e.preventDefault();const v=$("nm").value.trim();if(v){S.name=v;save();home();}};$("nm").focus();return;}
- app.innerHTML=`<div class="hero"><div><h2>Ready for a quest, ${esc(S.name)}?</h2><p>Pick a game. Each round has ${ROUND} questions. Get them right to earn points, keep your streak going for bonus points, and unlock badges. Each game starts with Year 2 skills. Get ${STRONG_NEEDED} strong rounds (${STRONG_SCORE} or more right) to climb to Year 3.</p></div>${quinn(S.points?`You have ${S.points} points!`:"Pick a game!")}</div>
+ if(!S.name||!S.icon||!S.start)return setup();
+ app.innerHTML=`<div class="hero"><div><h2>Ready for a quest, ${esc(S.name)}?</h2><p>Pick a game. Each round has ${ROUND} questions. Get them right to earn points, keep your streak going for bonus points, and unlock badges. Get ${STRONG_NEEDED} strong rounds (${STRONG_SCORE} or more right) in a game to climb to the next year.</p></div>${quinn(S.points?`You have ${S.points} points!`:"Pick a game!")}</div>
  <div class="modes">${Object.entries(MODES).map(([k,m])=>{const st=S.stats[k];
   return `<button class="mode" data-m="${k}"><svg aria-hidden="true"><use href="#${m.icon}"/></svg><h3>${m.name}</h3><p>${m.blurb}</p>
   <span class="stat">${ladderText(k)}</span><span class="stat">${st.r?`Played ${st.r} · best ${st.best} pts · ${Math.round(100*st.ok/Math.max(st.n,1))}% right`:"Not played yet"}</span></button>`;}).join("")}</div>
@@ -225,8 +288,8 @@ function home(){
  app.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
  $("prog").onclick=progress;}
 
-function ladderText(k){const y=S.lv[k],idx=LADDER.indexOf(y),nxt=LADDER[idx+1];
- if(!nxt)return `${CONTENT[y].label} level (with ${CONTENT[LADDER[idx-1]]?CONTENT[LADDER[idx-1]].label:""} review)`;
+function ladderText(k){let y=S.lv[k];if(!CONTENT[y]){y=LADDER[0];S.lv[k]=y;}const idx=LADDER.indexOf(y),nxt=LADDER[idx+1];
+ if(!nxt)return `${CONTENT[y].label}, the top level${idx>0?` (with ${CONTENT[LADDER[idx-1]].label} review)`:""}`;
  const n=S.strong[k+"."+y]||0;return `${CONTENT[y].label} · ${n} of ${STRONG_NEEDED} strong rounds to ${CONTENT[nxt].label}`;}
 function start(mode){
  const y=S.lv[mode],idx=LADDER.indexOf(y),prev=LADDER[idx-1];
@@ -255,8 +318,8 @@ function ask(){
   $("hnt").onclick=()=>{G.hint=true;G.hints++;$("hl").textContent=`starts with "${it.w[0]}", ${it.w.length} letters`;$("hnt").disabled=true;};
   G.hint=false;$("sp").focus();
   $("sf").onsubmit=e=>{e.preventDefault();if(G.done)return next();const v=$("sp").value.trim().toLowerCase();if(!v)return;
-   if(v===it.w)right(G.tries?5:G.hint?8:10,`Yes! "${it.w}" is correct.`);
-   else if(!G.tries){G.tries=1;beep(false);fb("bad","Not quite, try once more.",markWrong(v,it.w));$("sp").select();}
+   if(v===it.w.toLowerCase())right(G.tries?5:G.hint?8:10,`Yes! "${it.w}" is correct.`);
+   else if(!G.tries){G.tries=1;beep(false);fb("bad","Not quite, try once more.",markWrong(v,it.w.toLowerCase()));$("sp").select();}
    else wrong(`The spelling is "${it.w}".`,"Say it slowly and look at each letter group.");};}
  else if(G.mode==="mean"){
   const order=shuffle(it.o.map((t,k)=>({t,k})));
@@ -275,7 +338,7 @@ function ask(){
   const cls=o=>S.colours?` style="background:${WT[o.g].c};color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.35)" title="${WT[o.g].n}"`:"";
   const used=[...new Set(gs)].filter(g=>g!=="p");G.built=[];G.tiles=tiles;
   frame(`<p class="q">Build the sentence.</p><div class="tray empty" id="tray" aria-live="polite"></div>
-   <div class="tiles" id="tiles">${tiles.map(o=>`<button class="tile ${/^[.,?!]$/.test(o.t)?"p":""}" data-k="${o.k}"${cls(o)}>${esc(o.t)}</button>`).join("")}</div>
+   <div class="tiles" id="tiles">${tiles.map(o=>`<button class="tile ${/^[.,?!“”]$/.test(o.t)?"p":""}" data-k="${o.k}"${cls(o)}>${esc(o.t)}</button>`).join("")}</div>
    <div class="legend">${S.colours?used.map(g=>`<span><i style="background:${WT[g].c}"></i><b>${WT[g].n}</b> ${WT[g].d}</span>`).join(""):""}
     <label class="cswitch"><input type="checkbox" id="cs" ${S.colours?"checked":""}> Colour words</label></div>
    <p class="hint hintbox" id="hb" hidden></p><div class="row"><button class="btn" id="chk">Check</button><button class="btn alt" id="clr">Clear</button><button class="btn alt" id="hnt">Hint</button></div>
@@ -294,14 +357,15 @@ function ask(){
    /* sw: groups of word positions that may be in any order (e.g. items in a list) */
    const canon=a=>{a=a.slice();for(const grp of it.sw||[]){const v=grp.map(i=>a[i]).sort();grp.forEach((i,j)=>a[i]=v[j]);}return a.join("|");};
    const answers=[it.t].concat(it.alt||[]),ok=words.length===it.t.length&&answers.some(a=>canon(a)===canon(words));
-   const sent=(ok?words:it.t).join(" ").replace(/ ([.,?!])/g,"$1");
+   const sent=tidy((ok?words:it.t).join(" "));
    if(!words.length)return;
-   const why=()=>{const ix=it.t.map((_,k)=>k);$("why").innerHTML=`<p class="wsent">${ix.map(k=>`<span style="color:${WT[gs[k]].c}">${esc((ok?words:it.t)[k])}</span>`).join(" ").replace(/ (<span[^>]*>[.,?!]<\/span>)/g,"$1")}</p>`+
-     `<ul>${(it.ex||[]).map(e=>`<li><b>${esc(e[0])}</b> is ${/^[aeiou]/.test(e[1])?"an":"a"} <b>${esc(e[1])}</b> because ${esc(e[2])}.</li>`).join("")}</ul>`;$("why").hidden=false;};
-   if(ok){right(G.tries?5:G.hint?7:10,`"${sent}"`);why();}
+   const why=()=>{const toks=ok?G.built.map(k=>G.tiles.find(o=>o.k===k)):it.t.map((t,k)=>({t,g:gs[k]}));$("why").innerHTML=`<p class="wsent">${toks.map(o=>`<span style="color:${o.g==="p"?"var(--ink)":WT[o.g].c}">${esc(o.t)}</span>`).join(" ").replace(/ (<span[^>]*>[.,?!”]<\/span>)/g,"$1").replace(/(<span[^>]*>“<\/span>) /g,"$1")}</p>`+
+     `<ul>${(it.ex||[]).map(e=>`<li><b>${esc(e[0])}</b> ${/[^s]s$/.test(e[1])?"are":"is "+(/^[aeiou]/.test(e[1])?"an":"a")} <b>${esc(e[1])}</b> because ${esc(e[2])}.</li>`).join("")}</ul>`;$("why").hidden=false;};
+   if(ok){right(G.tries?5:G.hint?7:10,sent);why();}
    else if(!G.tries){G.tries=1;beep(false);fb("bad","Almost! Check the order and the trick tile, then try again.",it.tip);}
-   else{$("hnt").disabled=true;wrong(`The sentence is: "${sent}"`,it.tip);why();}};}}
+   else{$("hnt").disabled=true;wrong(`The sentence is: ${sent}`,it.tip);why();}};}}
 
+function tidy(t){return t.replace(/ ([.,?!”])/g,"$1").replace(/“ /g,"“");}
 function markWrong(v,w){let out="";for(let i=0;i<v.length;i++)out+=v[i]===w[i]?v[i]:"_";return `Letters in the right place: ${out}`;}
 function fb(cls,head,sub){const f=$("fb");f.className="fb "+cls;f.innerHTML=esc(head)+(sub?`<span>${esc(sub)}</span>`:"");}
 function right(base,msg){
@@ -335,7 +399,7 @@ function finish(){
  if(Object.values(S.stats).reduce((a,s)=>a+s.r,0)>=10)earn("rounds10");
  save();header();
  const stars=G.ok>=G.items.length?3:G.ok>=G.items.length-2?2:G.ok>=2?1:0;
- if(climbed)earn("climb");const fresh=S.badges.filter(b=>!before.has(b)).map(id=>BADGES.find(b=>b.id===id));
+ if(climbed)earn("climb");if(Object.values(S.lv).some(y=>y===LADDER[LADDER.length-1]&&LADDER.indexOf(S.start)<LADDER.length-1))earn("top");const fresh=S.badges.filter(b=>!before.has(b)).map(id=>BADGES.find(b=>b.id===id));
  app.innerHTML=`<div class="card center"><h2 style="font-size:40px">${stars===3?"Perfect round!":stars===2?"Great round!":stars===1?"Good effort!":"Keep practising!"}</h2>
   <div class="stars">${[0,1,2].map(k=>`<svg fill="${k<stars?"#ffc23d":"var(--line)"}"><use href="#star"/></svg>`).join("")}</div>
   <p class="q">You got ${G.ok} out of ${G.items.length} right and earned <b>${G.score} points</b>${perfect?" (including a 20 point perfect bonus)":""}.</p>
@@ -347,7 +411,7 @@ function finish(){
 function progress(){
  G=null;header();
  const pct=s=>Math.round(100*s.ok/Math.max(s.n,1));
- app.innerHTML=`<div class="card"><div class="gamehead"><h2>${esc(S.name||"My")}'s progress</h2><button class="btn alt" id="bk">Back</button></div>
+ app.innerHTML=`<div class="card"><div class="gamehead">${iconSvg(S.icon,52)}<h2>${esc(S.name||"My")}'s progress</h2><button class="btn alt" id="ed">Change name or icon</button><button class="btn alt" id="bk">Back</button></div>
   <p class="q">${S.points} points · Level ${Math.floor(S.points/PER_LEVEL)+1} · ${S.badges.length} of ${BADGES.length} badges</p>
   <div class="grid2">${Object.entries(MODES).map(([k,m])=>{const s=S.stats[k];return `<div class="statbox"><h3>${m.name}</h3>
    <div class="meter"><i style="width:${pct(s)}%"></i></div><small>${esc(ladderText(k))}<br>${s.n?`${pct(s)}% right · ${s.r} rounds · best ${s.best} pts`:"Not played yet"}</small></div>`;}).join("")}</div>
@@ -357,7 +421,7 @@ function progress(){
   <h3 style="margin-top:20px">For grown-ups</h3><p class="hint">Move a game up or down a year level by hand.</p>
   <div class="row">${Object.entries(MODES).map(([k,m])=>`<label class="row" style="gap:6px">${m.name} <select data-lv="${k}" style="min-height:44px;border-radius:10px;padding:6px;background:var(--bg);border:2px solid var(--line)">${LADDER.map(y=>`<option value="${y}" ${S.lv[k]===y?"selected":""}>${esc(CONTENT[y].label)}</option>`).join("")}</select></label>`).join("")}</div>
   <p class="note">Progress is saved in this browser on this device. <button class="btn alt" id="rst" style="font-size:14px;padding:4px 12px;min-height:36px">Reset progress</button></p></div>`;
- $("bk").onclick=home;
+ $("bk").onclick=home;$("ed").onclick=()=>setup(true);
  app.querySelectorAll("[data-lv]").forEach(sel=>sel.onchange=()=>{S.lv[sel.dataset.lv]=sel.value;save();progress();});
  $("rst").onclick=()=>{$("modalc").innerHTML=`<h3 style="font-size:26px">Start again?</h3><p>This clears the name, points, badges and scores saved in this browser.</p><div class="row"><button class="btn" id="yes">Yes, reset</button><button class="btn alt" id="no">Cancel</button></div>`;
   $("modal").classList.add("on");$("no").onclick=()=>$("modal").classList.remove("on");
